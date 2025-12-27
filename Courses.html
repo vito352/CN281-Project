@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Courses</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Shared.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <img src="LOGO.PNG" alt="College Logo">
+        <h1>College of IT – Courses</h1>
+    </div>
+</header>
+ <nav>
+<a href="index.html">Home</a>
+  <a href="Activites.html">Activities</a>
+  <a href="Departments.html">Departments</a>
+  <a href="About_Us.html">About Us</a>
+  <a href="Contact.html">Contact</a>
+   <a href="Login.html">Login</a>
+  <a href="Student_Profile.html">Student_Profile</a>
+  <a href="Teachers.html">Teachers</a>
+  <a href="Register.html">Register</a>
+     <a href="Courses.html">courses</a>
+  <button type="button" onclick="toggleTheme()">Light / Dark</button>
+</nav>
+
+<main>
+
+<h2>Department Courses</h2>
+
+<!-- ===== Add / Edit Course Form ===== -->
+<section class="form-section">
+    <h3>Add / Edit Course</h3>
+
+    <form id="courseForm">
+        <input type="hidden" id="editIndex">
+
+        <label>Course ID</label>
+        <input type="text" id="courseID" required>
+
+        <label>Course Name (English)</label>
+        <input type="text" id="courseEn" required>
+
+        <label>Course Name (Arabic)</label>
+        <input type="text" id="courseAr" required>
+
+        <label>Credit Hours</label>
+        <input type="number" id="courseCredit" required>
+
+        <label>Status</label>
+        <select id="courseStatus">
+            <option value="Mandatory">Mandatory</option>
+            <option value="Elective">Elective</option>
+        </select>
+
+        <label>
+            <input type="checkbox" id="courseActive">
+            Active
+        </label>
+
+        <button type="submit">Save Course</button>
+    </form>
+</section>
+
+<!-- ===== Courses Grid ===== -->
+<section id="coursesGrid"></section>
+
+</main>
+
+<footer>
+    <p>&copy; <span id="year"></span> College of IT</p>
+
+ <nav>
+<a href="index.html">Home</a>
+  <a href="Activites.html">Activities</a>
+  <a href="Departments.html">Departments</a>
+  <a href="About_Us.html">About Us</a>
+  <a href="Contact.html">Contact</a>
+   <a href="Login.html">Login</a>
+  <a href="Student_Profile.html">Student_Profile</a>
+  <a href="Teachers.html">Teachers</a>
+  <a href="Register.html">Register</a>
+     <a href="Courses.html">courses</a>
+ </nav>
+
+
+
+</footer>
+
+<script>
+/* =============================
+   Data Store
+============================= */
+let courses = [
+    {
+        course_ID: "CS101",
+        course_En_Name: "Introduction to Programming",
+        course_Arb_Name: "مقدمة في البرمجة",
+        course_Credit: 3,
+        course_Status: "Mandatory",
+        is_Active: true
+    }
+];
+
+/* =============================
+   Render Courses
+============================= */
+function renderCourses() {
+    const grid = document.getElementById("coursesGrid");
+    grid.innerHTML = "";
+
+    courses.forEach((c, index) => {
+        grid.innerHTML += `
+        <article class="department-card">
+            <header>
+                <h3>${c.course_En_Name}</h3>
+                <button onclick="editCourse(${index})">Edit</button>
+            </header>
+
+            <div class="content">
+                <p><strong>ID:</strong> ${c.course_ID}</p>
+                <p><strong>Arabic Name:</strong> ${c.course_Arb_Name}</p>
+                <p><strong>Credits:</strong> ${c.course_Credit}</p>
+                <p><strong>Status:</strong> ${c.course_Status}</p>
+                <p><strong>Active:</strong> ${c.is_Active ? "Yes" : "No"}</p>
+            </div>
+
+            <footer>
+                <span>IT College</span>
+            </footer>
+        </article>
+        `;
+    });
+}
+
+/* =============================
+   Add / Update Course
+============================= */
+document.getElementById("courseForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const course = {
+        course_ID: courseID.value,
+        course_En_Name: courseEn.value,
+        course_Arb_Name: courseAr.value,
+        course_Credit: courseCredit.value,
+        course_Status: courseStatus.value,
+        is_Active: courseActive.checked
+    };
+
+    const index = editIndex.value;
+
+    if (index === "") {
+        courses.push(course);
+    } else {
+        courses[index] = course;
+        editIndex.value = "";
+    }
+
+    this.reset();
+    renderCourses();
+});
+
+/* =============================
+   Edit Course
+============================= */
+function editCourse(index) {
+    const c = courses[index];
+
+    courseID.value = c.course_ID;
+    courseEn.value = c.course_En_Name;
+    courseAr.value = c.course_Arb_Name;
+    courseCredit.value = c.course_Credit;
+    courseStatus.value = c.course_Status;
+    courseActive.checked = c.is_Active;
+    editIndex.value = index;
+}
+
+/* =============================
+   Init
+============================= */
+document.getElementById("year").textContent = new Date().getFullYear();
+renderCourses();
+</script>
+
+<script src="main.js"></script>
+</body>
+</html>

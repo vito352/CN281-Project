@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College Activities</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Shared.css">
+    
+</head>
+<body>
+
+<header>
+    <h1>College of IT</h1>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+  <a href="Activites.html">Activities</a>
+  <a href="Departments.html">Departments</a>
+  <a href="About_Us.html">About Us</a>
+  <a href="Contact.html">Contact</a>
+   <a href="Login.html">Login</a>
+  <a href="Student_Profile.html">Student_Profile</a>
+  <a href="Teachers.html">Teachers</a>
+  <a href="Register.html">Register</a>
+     <a href="Courses.html">courses</a>
+ <button type="button" onclick="toggleTheme()">Light / Dark</button>
+</nav>
+<main>
+
+<h2>IT Department Activities & College News</h2>
+
+<main>
+
+
+<section id="newsGrid">
+
+    <!-- News Card -->
+    <div class="news-card">
+
+        <div class="card-header">
+            <span>20 Jan 2025</span>
+            <button onclick="toggleMenu(this)">⋮</button>
+        </div>
+
+        <p>Networking seminar for IT students</p>
+
+        <div class="card-footer">
+            <span class="status">Unread</span>
+        </div>
+
+        <!-- Menu -->
+        <ul class="menu" hidden>
+            <li onclick="showDetails('Networking seminar for IT students')">Details</li>
+            <li onclick="markRead(this)">Mark as Read</li>
+            <li onclick="deleteCard(this)">Delete</li>
+        </ul>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+    <p>&copy; 2025 College of IT</p>
+<a href="index.html">Home</a>
+  <a href="Activites.html">Activities</a>
+  <a href="Departments.html">Departments</a>
+  <a href="About_Us.html">About Us</a>
+  <a href="Contact.html">Contact</a>
+   <a href="Login.html">Login</a>
+  <a href="Student_Profile.html">Student_Profile</a>
+  <a href="Teachers.html">Teachers</a>
+  <a href="Register.html">Register</a>
+     <a href="Courses.html">courses</a>
+</footer>
+
+
+<script>
+// ================= Toggle menu =================
+// عند الضغط على زر معين، يظهر أو يخفي القائمة داخل البطاقة
+function toggleMenu(btn) {
+    // العثور على أقرب عنصر أب (news-card) ثم البحث عن القائمة داخله
+    const menu = btn.closest(".news-card").querySelector(".menu");
+    // إذا كانت مخفية، اجعلها ظاهرة، وإذا كانت ظاهرة اجعلها مخفية
+    menu.hidden = !menu.hidden;
+}
+
+// ================= Show details =================
+// عند الضغط على زر "تفاصيل"، يظهر تنبيه يحتوي على النص المطلوب
+function showDetails(text) {
+    alert(text); // يظهر رسالة منبثقة
+}
+
+// ================= Delete card =================
+// حذف البطاقة كاملة عند الضغط على زر الحذف
+function deleteCard(item) {
+    // العثور على البطاقة الأقرب وإزالتها من الصفحة
+    item.closest(".news-card").remove();
+}
+
+// ================= Mark as read =================
+// عند الضغط على زر "تمت القراءة"، يغير حالة البطاقة
+function markRead(item) {
+    const card = item.closest(".news-card"); // العثور على البطاقة
+    card.querySelector(".status").innerText = "Read"; // تغيير النص إلى "Read"
+}
+</script>
+
+<script src="main.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

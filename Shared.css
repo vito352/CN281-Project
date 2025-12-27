@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;                 /* يجعل عرض وارتفاع أي عنصر يشمل المحتوى + الحواف + الحدود */
+  font-family: Arial, sans-serif;         /* يحدد الخط الافتراضي لكل العناصر إلى Arial أو أي sans-serif */
+}
+
+body {
+  margin: 0;                              /* يزيل المسافة الافتراضية حول الصفحة */
+  background: #f4f4f4;                    /* يضع لون خلفية رمادي فاتح للصفحة */
+}
+
+header {
+  display: flex;                          /* يجعل محتوى الهيدر في صف واحد (أفقي) */
+  align-items: center;                     /* يركز العناصر رأسياً داخل الهيدر */
+  padding: 10px;                           /* يعطي مساحة داخلية للهيدر */
+  background: #003366;                     /* يضع خلفية داكنة للهيدر */
+  color: white;                            /* يجعل النص أبيض */
+}
+
+header img {
+  width: 60px;                             /* يحدد عرض الصورة في الهيدر */
+  margin-right: 15px;                      /* يترك مسافة بين الصورة وبقية العناصر */
+}
+
+nav {
+  display: flex;                           /* يجعل روابط التنقل في صف واحد */
+  flex-wrap: wrap;                         /* يسمح للروابط بالانتقال لسطر جديد إذا ضاقت المساحة */
+  justify-content: center;                 /* يوسّط الروابط أفقياً */
+  background: #0055aa;                     /* يضع خلفية زرقاء للتنقل */
+}
+
+nav a, nav button {
+  color: white;                            /* يجعل النص أبيض */
+  padding: 10px;                           /* يعطي مساحة داخلية للروابط والأزرار */
+  text-decoration: none;                   /* يزيل الخط تحت الروابط */
+  background: none;                        /* يزيل أي خلفية افتراضية */
+  border: none;                            /* يزيل أي حدود افتراضية */
+}
+
+nav a:hover {
+  background: #003366;                     /* عند المرور على الرابط يتغير لونه للخلفية الداكنة */
+}
+
+footer {
+  text-align: center;                       /* يوسّط النص في الفوتر */
+  padding: 10px;                            /* يعطي مساحة داخلية */
+  background: #003366;                      /* خلفية داكنة للفوتر */
+  color: white;                             /* نص أبيض */
+  margin-top: 20px;                         /* مسافة فوق الفوتر */
+  position: fixed;                          /* يجعل الفوتر ثابت أسفل الصفحة */
+  left: 0;                                  /* يلتصق بالجانب الأيسر */
+  bottom: 0;                                /* يلتصق بالأسفل */
+  width: 100%;                              /* يغطي عرض الصفحة بالكامل */
+  background-color: blue;                   /* لون خلفية إضافي أزرق */
+}
+
+.container {
+  padding: 20px;                            /* يعطي مساحة داخلية للمحتوى */
+}
+
+.grid {
+  display: grid;                            /* يستخدم نظام الشبكة لعرض العناصر */
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); /* يعرض العناصر في أعمدة مرنة حسب المساحة */
+  gap: 15px;                                /* مسافة بين العناصر في الشبكة */
+}
+
+.card {
+  background: white;                        /* خلفية بيضاء لكل بطاقة */
+  padding: 15px;                            /* مساحة داخلية للبطاقة */
+  border-radius: 5px;                       /* حواف دائرية بسيطة للبطاقة */
+}
+
+input, textarea, select, button {
+  width: 100%;                              /* جعل عناصر الإدخال تغطي كامل عرض الحاوية */
+  margin: 5px 0;                            /* مسافة رأسية صغيرة بين العناصر */
+  padding: 8px;                             /* مساحة داخلية للعناصر */
+}
+
+.dark {
+  background: #121212;                      /* خلفية داكنة للوضع الليلي */
+  color: white;                             /* نص أبيض للوضع الليلي */
+}
+
+.dark .card {
+  background: #1e1e1e;                      /* خلفية داكنة للبطاقات في الوضع الليلي */
+}
+
+/* ================= Smooth transitions for theme toggle ================= */
+body, header, nav, footer, .card {
+    transition: background 0.3s, color 0.3s; /* تأثير سلس عند تغيير الألوان بين الوضعين */
+}
+
+.dark nav a,
+.dark nav button {
+    color: #90caf9;                           /* لون أزرق فاتح للروابط والأزرار في الوضع الليلي */
+}
+
+.dark header,
+.dark nav,
+.dark footer {
+    background-color: #1a1a1a;                /* خلفية داكنة للهيدر، التنقل، والفوتر في الوضع الليلي */
+}
+

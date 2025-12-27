@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Shared.css">
+ 
+</head>
+<body>
+
+ <header>
+    <div class="header-container">
+        <img src="LOGO.PNG" alt="College Logo">
+        <h1>College of IT</h1>
+    </div>
+</header>
+
+ <nav>
+<a href="index.html">Home</a>
+  <a href="Activites.html">Activities</a>
+  <a href="Departments.html">Departments</a>
+  <a href="About_Us.html">About Us</a>
+  <a href="Contact.html">Contact</a>
+   <a href="Login.html">Login</a>
+  <a href="Student_Profile.html">Student_Profile</a>
+  <a href="Teachers.html">Teachers</a>
+  <a href="Register.html">Register</a>
+     <a href="Courses.html">courses</a>
+  <button type="button" onclick="toggleTheme()">Light / Dark</button>
+</nav>
+
+ <main>
+    <h2>Student Profile</h2>
+
+    <section class="profile-container">
+        <img id="studentImage" src="default-avatar.png" alt="Student Image">
+        <div class="profile-info" id="profileInfo">
+            <p><strong>Student ID:</strong> <span id="student_ID"></span></p>
+            <p><strong>English Name:</strong> <span id="student_En_Name"></span></p>
+            <p><strong>Arabic Name:</strong> <span id="student_Arb_Name"></span></p>
+            <p><strong>Email:</strong> <span id="student_Email"></span></p>
+            <p><strong>Phone:</strong> <span id="student_phone"></span></p>
+            <p><strong>Gender:</strong> <span id="student_Gender"></span></p>
+            <p><strong>Birthdate:</strong> <span id="student_BoD"></span></p>
+            <p><strong>Department Name:</strong> <span id="student_department_Name"></span></p>
+            <p><strong>Department ID:</strong> <span id="student_department_id"></span></p>
+        </div>
+    </section>
+</main>
+
+ <footer>
+    <p>&copy; <span id="year"></span> College of IT</p>
+<a href="index.html">Home</a>
+  <a href="Activites.html">Activities</a>
+  <a href="Departments.html">Departments</a>
+  <a href="About_Us.html">About Us</a>
+  <a href="Contact.html">Contact</a>
+   <a href="Login.html">Login</a>
+  <a href="Student_Profile.html">Student_Profile</a>
+  <a href="Teachers.html">Teachers</a>
+  <a href="Register.html">Register</a>
+     <a href="Courses.html">courses</a>>
+</footer>
+
+ <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // جلب بيانات الطالب المسجل دخوله من localStorage
+    // هنا نفترض أن student_ID مخزن عند تسجيل الدخول
+    const studentID = localStorage.getItem("loggedInStudentID"); // تحتاج تخزينه عند login
+
+    if (!studentID) {
+        alert("No student is logged in. Redirecting to Home.");
+        window.location.href = "index.html";
+    } else {
+        const studentData = JSON.parse(localStorage.getItem(studentID));
+
+        if (!studentData) {
+            alert("Student data not found. Redirecting to Home.");
+            window.location.href = "Home.html";
+        } else {
+            document.getElementById("student_ID").textContent = studentData.student_ID;
+            document.getElementById("student_En_Name").textContent = studentData.student_En_Name;
+            document.getElementById("student_Arb_Name").textContent = studentData.student_Arb_Name;
+            document.getElementById("student_Email").textContent = studentData.student_Email;
+            document.getElementById("student_phone").textContent = studentData.student_phone;
+            document.getElementById("student_Gender").textContent = studentData.student_Gender;
+            document.getElementById("student_BoD").textContent = studentData.student_BoD;
+            document.getElementById("student_department_Name").textContent = studentData.student_department_Name;document.getElementById("student_department_id").textContent = studentData.student_department_id;
+
+            // إذا لديك صورة يمكن تخزين رابطها أو اسم الملف في studentData
+            // مثال: studentData.studentImage
+            if (studentData.studentImage) {
+                document.getElementById("studentImage").src = studentData.studentImage;
+            }
+        }
+    }
+
+    // Optional theme toggle
+    function toggleTheme() {
+        document.body.classList.toggle("dark-theme");
+    }
+</script>
+
+<script src="main.js"></script>
+
+</body>
+</html>

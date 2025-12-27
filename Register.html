@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Register</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Shared.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <img src="LOGO.PNG" alt="College Logo">
+        <h1>College of IT</h1>
+    </div>
+</header>
+
+ <nav>
+<a href="index.html">Home</a>
+  <a href="Activites.html">Activities</a>
+  <a href="Departments.html">Departments</a>
+  <a href="About_Us.html">About Us</a>
+  <a href="Contact.html">Contact</a>
+   <a href="Login.html">Login</a>
+  <a href="Student_Profile.html">Student_Profile</a>
+  <a href="Teachers.html">Teachers</a>
+  <a href="Register.html">Register</a>
+     <a href="Courses.html">courses</a>
+  <button type="button" onclick="toggleTheme()">Light / Dark</button>
+</nav>
+
+ <main>
+    <h2>Student Registration</h2>
+
+    <form id="studentForm">
+
+        <label for="student_ID">Student ID:</label>
+        <input type="text" id="student_ID" required>
+
+        <label for="student_En_Name">English Name:</label>
+        <input type="text" id="student_En_Name" required>
+
+        <label for="student_Arb_Name">Arabic Name:</label>
+        <input type="text" id="student_Arb_Name" required>
+
+        <label for="student_Password">Password:</label>
+        <input type="password" id="student_Password" required>
+
+        <label for="student_department_Name">Department Name:</label>
+        <input type="text" id="student_department_Name" required>
+
+        <label for="student_department_id">Department ID:</label>
+        <input type="text" id="student_department_id" required>
+
+        <label for="student_Email">Email:</label>
+        <input type="email" id="student_Email" required>
+
+        <label for="student_phone">Phone:</label>
+        <input type="tel" id="student_phone" required>
+
+        <label for="student_Gender">Gender:</label>
+        <select id="student_Gender" required>
+            <option value="">Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+
+        <label for="student_BoD">Birthdate:</label>
+        <input type="date" id="student_BoD" required>
+
+        <button type="submit">Add Student</button>
+    </form>
+
+    <hr>
+
+    <!-- Show / Delete -->
+    <section>
+        <h3>Show / Delete Student</h3>
+        <input type="text" id="search_ID" placeholder="Enter Student ID">
+        <button onclick="showStudent()">Show</button>
+        <button onclick="deleteStudent()">Delete</button>
+
+        <pre id="studentData"></pre>
+    </section>
+</main>
+
+ <footer>
+   
+   <nav>
+      <p>
+        &copy; <span id="year"></span> College of IT
+    </p>
+<a href="index.html">Home</a>
+  <a href="Activites.html">Activities</a>
+  <a href="Departments.html">Departments</a>
+  <a href="About_Us.html">About Us</a>
+  <a href="Contact.html">Contact</a>
+   <a href="Login.html">Login</a>
+  <a href="Student_Profile.html">Student_Profile</a>
+  <a href="Teachers.html">Teachers</a>
+  <a href="Register.html">Register</a>
+     <a href="Courses.html">courses</a>
+ </nav>
+</footer>
+
+ <script>
+    // عرض السنة الحالية في Footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const form = document.getElementById("studentForm");
+
+    // ===== Add student =====
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const student = {
+            student_ID: document.getElementById("student_ID").value.trim(),
+            student_En_Name: document.getElementById("student_En_Name").value.trim(),
+            student_Arb_Name: document.getElementById("student_Arb_Name").value.trim(),
+            student_Password: document.getElementById("student_Password").value,
+            student_department_Name: document.getElementById("student_department_Name").value.trim(),
+            student_department_id: document.getElementById("student_department_id").value.trim(),
+            student_Email: document.getElementById("student_Email").value.trim(),
+            student_phone: document.getElementById("student_phone").value.trim(),
+            student_Gender: document.getElementById("student_Gender").value,
+            student_BoD: document.getElementById("student_BoD").value
+        };
+
+        if(!student.student_ID) {
+            alert("Student ID is required.");
+            return;
+        }
+
+        // تخزين البيانات في localStorage
+        localStorage.setItem(student.student_ID, JSON.stringify(student));
+        alert("Student added successfully!");
+        form.reset();
+    });
+
+    // ===== Show student =====
+    function showStudent() {
+        const id = document.getElementById("search_ID").value.trim();
+        if(!id) return alert("Enter Student ID");
+
+        const data = localStorage.getItem(id);
+        if(!data) {
+            document.getElementById("studentData").textContent = "Student not found.";
+        } else {
+            document.getElementById("studentData").textContent = data;
+        }
+    }
+
+    // ===== Delete student =====
+    function deleteStudent() {
+        const id = document.getElementById("search_ID").value.trim();
+        if(!id) return alert("Enter Student ID");
+
+        const data = localStorage.getItem(id);
+        if(!data) {
+            alert("Student not found.");
+        } else {
+            // إزالة بيانات الطالب
+            localStorage.removeItem(id);
+
+            // تنظيف شاشة العرض
+            document.getElementById("studentData").textContent = "";
+
+            alert("Student profile deleted successfully!");
+        }
+    }
+
+    // ===== Optional: theme toggle =====
+    function toggleTheme() {
+        document.body.classList.toggle("dark-theme");
+    }
+</script>
+<script src="main.js"></script>
+</body>
+</html>
