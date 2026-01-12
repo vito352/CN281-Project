@@ -1,102 +1,197 @@
+ 
 * {
-  box-sizing: border-box;                 /* يجعل عرض وارتفاع أي عنصر يشمل المحتوى + الحواف + الحدود */
-  font-family: Arial, sans-serif;         /* يحدد الخط الافتراضي لكل العناصر إلى Arial أو أي sans-serif */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
 body {
-  margin: 0;                              /* يزيل المسافة الافتراضية حول الصفحة */
-  background: #f4f4f4;                    /* يضع لون خلفية رمادي فاتح للصفحة */
+  margin: 0;
+  background: #f4f4f4;
 }
 
 header {
-  display: flex;                          /* يجعل محتوى الهيدر في صف واحد (أفقي) */
-  align-items: center;                     /* يركز العناصر رأسياً داخل الهيدر */
-  padding: 10px;                           /* يعطي مساحة داخلية للهيدر */
-  background: #003366;                     /* يضع خلفية داكنة للهيدر */
-  color: white;                            /* يجعل النص أبيض */
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background: #003366;
+  color: white;
 }
 
 header img {
-  width: 60px;                             /* يحدد عرض الصورة في الهيدر */
-  margin-right: 15px;                      /* يترك مسافة بين الصورة وبقية العناصر */
+  width: 60px;
+  margin-right: 15px;
 }
 
 nav {
-  display: flex;                           /* يجعل روابط التنقل في صف واحد */
-  flex-wrap: wrap;                         /* يسمح للروابط بالانتقال لسطر جديد إذا ضاقت المساحة */
-  justify-content: center;                 /* يوسّط الروابط أفقياً */
-  background: #0055aa;                     /* يضع خلفية زرقاء للتنقل */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: #0055aa;
 }
 
 nav a, nav button {
-  color: white;                            /* يجعل النص أبيض */
-  padding: 10px;                           /* يعطي مساحة داخلية للروابط والأزرار */
-  text-decoration: none;                   /* يزيل الخط تحت الروابط */
-  background: none;                        /* يزيل أي خلفية افتراضية */
-  border: none;                            /* يزيل أي حدود افتراضية */
+  color: white;
+  padding: 10px;
+  text-decoration: none;
+  background: none;
+  border: none;
 }
 
 nav a:hover {
-  background: #003366;                     /* عند المرور على الرابط يتغير لونه للخلفية الداكنة */
+  background: #003366;
 }
 
 footer {
-  text-align: center;                       /* يوسّط النص في الفوتر */
-  padding: 10px;                            /* يعطي مساحة داخلية */
-  background: #003366;                      /* خلفية داكنة للفوتر */
-  color: white;                             /* نص أبيض */
-  margin-top: 20px;                         /* مسافة فوق الفوتر */
-  position: fixed;                          /* يجعل الفوتر ثابت أسفل الصفحة */
-  left: 0;                                  /* يلتصق بالجانب الأيسر */
-  bottom: 0;                                /* يلتصق بالأسفل */
-  width: 100%;                              /* يغطي عرض الصفحة بالكامل */
-  background-color: blue;                   /* لون خلفية إضافي أزرق */
+  text-align: center;
+  padding: 10px;
+  background: #003366;
+  color: white;
+  margin-top: 20px;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background-color: blue;
 }
 
 .container {
-  padding: 20px;                            /* يعطي مساحة داخلية للمحتوى */
+  padding: 20px;
 }
 
 .grid {
-  display: grid;                            /* يستخدم نظام الشبكة لعرض العناصر */
-  grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); /* يعرض العناصر في أعمدة مرنة حسب المساحة */
-  gap: 15px;                                /* مسافة بين العناصر في الشبكة */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 15px;
 }
 
 .card {
-  background: white;                        /* خلفية بيضاء لكل بطاقة */
-  padding: 15px;                            /* مساحة داخلية للبطاقة */
-  border-radius: 5px;                       /* حواف دائرية بسيطة للبطاقة */
+  background: white;
+  padding: 15px;
+  border-radius: 5px;
 }
 
 input, textarea, select, button {
-  width: 100%;                              /* جعل عناصر الإدخال تغطي كامل عرض الحاوية */
-  margin: 5px 0;                            /* مسافة رأسية صغيرة بين العناصر */
-  padding: 8px;                             /* مساحة داخلية للعناصر */
+  width: 100%;
+  margin: 5px 0;
+  padding: 8px;
 }
 
 .dark {
-  background: #121212;                      /* خلفية داكنة للوضع الليلي */
-  color: white;                             /* نص أبيض للوضع الليلي */
+  background: #121212;
+  color: white;
 }
 
 .dark .card {
-  background: #1e1e1e;                      /* خلفية داكنة للبطاقات في الوضع الليلي */
+  background: #1e1e1e;
 }
 
-/* ================= Smooth transitions for theme toggle ================= */
 body, header, nav, footer, .card {
-    transition: background 0.3s, color 0.3s; /* تأثير سلس عند تغيير الألوان بين الوضعين */
+  transition: background 0.3s, color 0.3s;
 }
 
 .dark nav a,
 .dark nav button {
-    color: #90caf9;                           /* لون أزرق فاتح للروابط والأزرار في الوضع الليلي */
+  color: #90caf9;
 }
 
 .dark header,
 .dark nav,
 .dark footer {
-    background-color: #1a1a1a;                /* خلفية داكنة للهيدر، التنقل، والفوتر في الوضع الليلي */
+  background-color: #1a1a1a;
 }
 
+.ID:hover {
+  background-color: green;
+}
+
+ 
+ :root {
+  --primary-color: #003366;
+  --secondary-color: #0055aa;
+  --accent-color: #90caf9;
+  --bg-light: #f4f4f4;
+  --bg-dark: #121212;
+  --card-light: #ffffff;
+  --card-dark: #1e1e1e;
+}
+
+ nav a,
+nav button,
+button {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+nav a:hover,
+nav button:hover,
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+ input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border: 2px solid var(--secondary-color);
+}
+
+ @keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeUp 0.6s ease-in-out;
+}
+
+ .grid {
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+ .dark {
+  background-color: var(--bg-dark);
+}
+
+.dark .card {
+  background-color: var(--card-dark);
+}
+
+.dark nav a:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+ @media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  header img {
+    margin-bottom: 10px;
+  }
+
+  nav {
+    gap: 5px;
+  }
+
+  footer {
+    font-size: 14px;
+  }
+}
